@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>모란 한입 지도 | 모란역 카페·저녁식사·술집</title>
+  <meta name="description" content="성남 모란역 주변 카페, 저녁식사, 술집을 분류하고 검색해 지도에서 찾아보세요.">
+  <meta name="theme-color" content="#8f1244">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%238f1244'/%3E%3Cpath d='M16 6a8 8 0 0 0-8 8c0 6 8 12 8 12s8-6 8-12a8 8 0 0 0-8-8Z' fill='%23fff'/%3E%3Ccircle cx='16' cy='14' r='3' fill='%238f1244'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#places">장소 목록으로 건너뛰기</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <h1>모란 한입 지도</h1>
+      <p>모란역 주변 카페, 저녁식사, 술집을 골라 지도에서 바로 찾아보세요.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="controls" role="search" aria-label="장소 찾기">
+      <div class="search-field">
+        <label for="search">이름, 주소, 소개로 검색</label>
+        <input id="search" type="search" placeholder="예: 국밥, 성남대로" autocomplete="off" enterkeyhint="search">
+      </div>
+      <div class="filters" role="group" aria-label="카테고리">
+        <button type="button" data-category="all" aria-pressed="true">전체</button>
+        <button type="button" data-category="cafe" aria-pressed="false">카페</button>
+        <button type="button" data-category="dinner" aria-pressed="false">저녁식사</button>
+        <button type="button" data-category="bar" aria-pressed="false">술집</button>
+      </div>
+    </section>
+
+    <section id="places" tabindex="-1" aria-labelledby="places-heading">
+      <div class="list-heading">
+        <h2 id="places-heading">장소 목록</h2>
+        <p id="result-count" role="status"></p>
+      </div>
+      <ul id="place-list" class="place-list" role="list"></ul>
+      <div id="empty" class="empty" hidden>
+        <p>조건에 맞는 장소가 없습니다. 검색어를 줄이거나 다른 카테고리를 골라보세요.</p>
+        <button type="button" id="reset">전체 장소 보기</button>
+      </div>
+      <noscript><p class="empty">장소 목록을 보려면 브라우저에서 JavaScript를 켜주세요.</p></noscript>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <h2>이용 전에 확인하세요</h2>
+      <p>공개된 웹 자료로 정리한 후보 목록입니다. 직접 방문하거나 매장에 확인한 정보가 아니며, 주소와 영업 상태는 바뀔 수 있습니다.</p>
+      <p>위치 좌표를 확인하지 못해 이 페이지에는 지도 핀을 표시하지 않습니다. 지도 버튼은 장소명과 주소로 Google 지도 검색을 엽니다.</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/places.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

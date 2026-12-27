@@ -1,0 +1,11 @@
+# Local environment variables and credentials
+.env
+.env.*
+!.env.example
+secrets.json
+credentials.json
+*.pem
+*.p12
+
+# Local operating system files
+.DS_Store

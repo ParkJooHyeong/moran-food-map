@@ -4,7 +4,7 @@
 
 This project is a static GitHub Pages site. Anything placed in HTML, CSS, JavaScript, or a generated public asset can be read by every visitor. Do not put API keys, access tokens, passwords, or private credentials in the site source, even if they are stored in GitHub Actions secrets before being inserted into a public build.
 
-The current site does not call an external API and needs no API key.
+The site does not call an external API and needs no API key. The map is a static image in the repository.
 
 Use `.env` files only for local development when a future tool requires them. They are ignored by Git. Keep `.env.example` limited to variable names and safe placeholder values. Never paste credentials into issues, pull requests, logs, or screenshots.
 

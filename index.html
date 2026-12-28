@@ -15,23 +15,40 @@
   <header class="site-header">
     <div class="wrap">
       <h1>모란 한입 지도</h1>
-      <p>모란역 주변 카페, 저녁식사, 술집을 골라 지도에서 바로 찾아보세요.</p>
+      <p>모란역 주변 카페, 저녁식사, 술집을 지도에서 골라보세요.</p>
+      <a class="walk-link" href="walk.html">3D 거리를 걸으며 찾아보기</a>
     </div>
   </header>
 
   <main class="wrap">
     <section class="controls" role="search" aria-label="장소 찾기">
+      <div class="filters" role="group" aria-label="카테고리">
+        <button type="button" data-category="all" aria-pressed="true">전체</button>
+        <button type="button" data-category="cafe" aria-pressed="false"><span class="pin-shape" data-kind="cafe" aria-hidden="true"><span>카</span></span>카페</button>
+        <button type="button" data-category="dinner" aria-pressed="false"><span class="pin-shape" data-kind="dinner" aria-hidden="true"><span>식</span></span>저녁식사</button>
+        <button type="button" data-category="bar" aria-pressed="false"><span class="pin-shape" data-kind="bar" aria-hidden="true"><span>술</span></span>술집</button>
+      </div>
       <div class="search-field">
         <label for="search">이름, 주소, 소개로 검색</label>
         <input id="search" type="search" placeholder="예: 국밥, 성남대로" autocomplete="off" enterkeyhint="search">
       </div>
-      <div class="filters" role="group" aria-label="카테고리">
-        <button type="button" data-category="all" aria-pressed="true">전체</button>
-        <button type="button" data-category="cafe" aria-pressed="false">카페</button>
-        <button type="button" data-category="dinner" aria-pressed="false">저녁식사</button>
-        <button type="button" data-category="bar" aria-pressed="false">술집</button>
-      </div>
     </section>
+
+    <div id="map-stage" class="map-stage" data-map="loading">
+      <section class="map-frame" aria-label="모란역 주변 지도">
+        <div class="map-view">
+          <div id="map" class="map" role="group" aria-label="지도 이미지와 핀"></div>
+          <p id="map-message" class="map-message" role="status"></p>
+        </div>
+        <p id="map-credit" class="map-note" hidden></p>
+        <p id="map-hint" class="map-note" hidden>지도를 좌우로 움직여 볼 수 있습니다.</p>
+        <p id="map-empty" class="map-note" hidden>지도에 표시할 핀이 없습니다. 장소는 아래 목록에서 볼 수 있습니다.</p>
+      </section>
+      <section id="detail" class="detail" tabindex="-1" aria-labelledby="detail-name" hidden>
+        <button type="button" id="detail-close" class="detail-close">닫기</button>
+        <div id="detail-body"></div>
+      </section>
+    </div>
 
     <section id="places" tabindex="-1" aria-labelledby="places-heading">
       <div class="list-heading">
@@ -51,11 +68,14 @@
     <div class="wrap">
       <h2>이용 전에 확인하세요</h2>
       <p>공개된 웹 자료로 정리한 후보 목록입니다. 직접 방문하거나 매장에 확인한 정보가 아니며, 주소와 영업 상태는 바뀔 수 있습니다.</p>
-      <p>위치 좌표를 확인하지 못해 이 페이지에는 지도 핀을 표시하지 않습니다. 지도 버튼은 장소명과 주소로 Google 지도 검색을 엽니다.</p>
+      <p>지도는 OpenStreetMap 데이터로 만든 고정 이미지이며, 핀 위치에는 오차가 있을 수 있습니다. 목록에 “위치 확인 중”이라고 적힌 장소는 핀이 없습니다. 네이버 지도 링크는 장소명과 주소로 검색한 결과를 엽니다.</p>
+      <p>평점과 리뷰 요약은 출처에서 확인한 날의 내용이며, 평가 인원이 적은 평점도 있습니다.</p>
     </div>
   </footer>
 
+  <script src="assets/js/config.js"></script>
   <script src="assets/js/places.js"></script>
+  <script src="assets/js/map.js"></script>
   <script src="assets/js/app.js"></script>
 </body>
 </html>

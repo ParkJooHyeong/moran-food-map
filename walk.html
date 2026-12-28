@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>모란 한입 산책 | 3D로 걷는 모란역</title>
+  <meta name="description" content="3D로 단순하게 만든 모란역 일대를 걸으며 가게를 찾아보세요.">
+  <meta name="theme-color" content="#8f1244">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%238f1244'/%3E%3Cpath d='M16 6a8 8 0 0 0-8 8c0 6 8 12 8 12s8-6 8-12a8 8 0 0 0-8-8Z' fill='%23fff'/%3E%3Ccircle cx='16' cy='14' r='3' fill='%238f1244'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/walk.css">
+</head>
+<body>
+  <canvas id="view" tabindex="0" aria-label="3D 모란 거리. WASD나 방향키로 걷습니다."></canvas>
+
+  <main id="start" class="start">
+    <div class="start-panel">
+      <h1>모란 한입 산책</h1>
+      <p>모란역에서 나와 골목을 걸으며 가게를 찾아보세요.</p>
+      <p id="start-message" role="status">거리를 불러오는 중입니다.</p>
+      <section id="exits" aria-labelledby="exits-heading" hidden>
+        <h2 id="exits-heading">어느 출구로 나갈까요?</h2>
+        <div id="exit-list" class="exit-list"></div>
+      </section>
+      <p class="note">도로와 출구, 일부 건물의 위치는 실제 지도 자료를 따랐습니다. 건물 높이와 외벽, 간판은 실제와 다르고, 회색 건물은 빈 곳을 임의로 채운 것입니다.</p>
+      <p><a href="index.html">2D 지도로 보기</a></p>
+      <noscript><p>산책하려면 브라우저에서 JavaScript를 켜주세요.</p></noscript>
+    </div>
+  </main>
+
+  <div id="hud" class="hud" hidden>
+    <button type="button" id="open-travel" class="open-travel">가게 목록 <span id="stamp-count"></span></button>
+    <div id="minimap" class="minimap" role="img" aria-label="내 위치와 가게를 표시한 미니맵. 위쪽이 북쪽입니다.">
+      <img src="assets/img/moran-map.svg" alt="">
+      <span class="minimap-me"></span>
+      <span class="minimap-north">북</span>
+    </div>
+    <p class="keys">걷기 WASD·방향키, 달리기 Shift, 시점 드래그·Q/E, 둘러보기 F</p>
+    <div id="joystick" class="joystick" aria-hidden="true"><span class="joystick-knob"></span></div>
+    <div id="nearby" class="nearby is-empty">
+      <p id="nearby-name" role="status"></p>
+      <button type="button" id="open-shop">둘러보기</button>
+    </div>
+  </div>
+
+  <dialog id="shop" aria-labelledby="shop-name">
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <p id="shop-category" class="category"></p>
+          <h2 id="shop-name" tabindex="-1"></h2>
+        </div>
+        <button type="button" class="close">닫기</button>
+      </div>
+      <p id="shop-stamp" class="stamp"></p>
+      <div id="shop-info" class="shop-info"></div>
+    </div>
+  </dialog>
+
+  <dialog id="travel" aria-labelledby="travel-heading">
+    <div class="panel">
+      <div class="panel-head">
+        <h2 id="travel-heading" tabindex="-1">가게 목록</h2>
+        <button type="button" class="close">닫기</button>
+      </div>
+      <ul id="travel-shops" class="travel-shops" role="list"></ul>
+      <h3>모란역 출구로 이동</h3>
+      <div id="travel-exits" class="exit-list"></div>
+      <p><a href="index.html">2D 지도로 보기</a></p>
+    </div>
+  </dialog>
+
+  <p class="credit"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors<span class="visually-hidden"> (새 창)</span></a></p>
+
+  <script src="assets/js/places.js"></script>
+  <!-- 모듈 파일을 하나라도 받지 못하면 main.js가 실행되지 않으므로 여기서 알린다. -->
+  <script type="module" src="assets/js/walk/main.js"
+    onerror="document.getElementById('start-message').textContent = '거리를 불러오지 못했습니다. 새로고침하거나 2D 지도를 이용해 주세요.'"></script>
+</body>
+</html>

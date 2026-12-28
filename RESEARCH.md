@@ -34,10 +34,10 @@
 | 카페 키모 | 찾지 못함 | — | [LazyScheme Local](https://local.lazyscheme.com/places/lsgw9599bhqqbwwl3s/)에 같은 주소와 영업 안내가 있음(정보 확인일 2026-10-31) |
 | 탐앤탐스 모란점 | [다이닝코드](https://www.diningcode.com/profile.php?rid=yv16wHbcx0zl)에 평점 없음 | 직접 확인 | 다이닝코드에 "영업 중" 표시, 연도 표기 없는 3월 18일자 블로그 후기 노출 |
 | 등갈비달인 모란본점 | [식신](https://www.siksinhot.com/P/371482) 3.8 (6명) | 직접 확인 | 식신에 같은 주소와 영업시간이 표시됨. 최근 방문 후기는 확인하지 못함 |
-| 등갈비달인 모란본점 | 다이닝코드 4.2 (17명) | 검색 결과 | — |
-| 역전국밥 모란점 | [다이닝코드](https://www.diningcode.com/profile.php?rid=ZTEI1LpWN7aK) 3.9 (4명) | 검색 결과 | 확인된 가장 최근 리뷰가 2024-10-24. 현재 영업 여부 재확인 필요 |
+| 등갈비달인 모란본점 | [다이닝코드](https://www.diningcode.com/profile.php?rid=Td3zRZZ1ODQt) 4.2 (17명) | 직접 확인 | 같은 주소와 영업시간이 표시됨. 2025-06-18 후기가 있음 |
+| 역전국밥 모란점 | [다이닝코드](https://www.diningcode.com/profile.php?rid=ZTEI1LpWN7aK) 3.9 (4명) | 직접 확인 | 같은 주소와 "영업 중" 표시가 있음. 확인된 가장 최근 리뷰가 2024-10-24. 현재 영업 여부 재확인 필요 |
 | 토부 | [다이닝코드](https://www.diningcode.com/profile.php?rid=EY2FPjaz77h6) 5.0 (2명) | 직접 확인 | 2026-10-24 방문 후기가 있음 |
-| 연밤 | [다이닝코드](https://www.diningcode.com/profile.php?rid=3nGfN97N0Lyu) 5.0 (1명) | 검색 결과 | 리뷰 날짜의 연도가 불명확함 |
+| 연밤 | [다이닝코드](https://www.diningcode.com/profile.php?rid=3nGfN97N0Lyu) 5.0 (1명) | 직접 확인 | 같은 주소가 표시됨. 2025-10-26 후기가 있음 |
 
 - 평가 인원이 1~6명인 평점이 많다. 숫자만 보여주면 오해할 수 있으므로 평가 인원을 반드시 함께 표시한다.
 - 서비스마다 점수 기준이 다르므로 여러 서비스의 평점을 평균 내거나 섞지 않는다.
@@ -53,7 +53,7 @@
 
 ### 좌표
 
-OpenStreetMap에서 같은 도로명 주소의 지점을 찾아 대조했다. 이 값은 검산용이며 사이트 데이터에 그대로 넣지 않는다. 최종 좌표는 네이버 지도에서 확인해 기록한다.
+OpenStreetMap에서 같은 도로명 주소의 지점을 찾아 대조했다. 같은 주소가 확인된 두 곳과 근사값 한 곳을 핀 위치 계산에 사용했다. 근사값은 사이트에 “대략적인 위치”로 표시한다. 나머지 세 곳은 운영자가 위치를 확인할 때까지 핀을 만들지 않는다.
 
 | 장소 | 참고 좌표 (위도, 경도) | 상태 |
 | --- | --- | --- |
@@ -67,22 +67,22 @@ OpenStreetMap에서 같은 도로명 주소의 지점을 찾아 대조했다. �
 ### 남은 확인
 
 - 네이버 플레이스는 조사에 쓴 브라우저 도구로 접근할 수 없었다. 6곳의 네이버 플레이스 링크, 평점, 영업 여부는 운영자가 직접 확인한다.
-- 다이닝코드의 역전국밥·연밤·등갈비달인 페이지는 조사 중 열리지 않았다. 원문에서 평점과 평가 인원을 다시 확인한다.
+- 다이닝코드의 역전국밥·연밤·등갈비달인 페이지는 처음 조사 때 열리지 않았으나 2026-12-28에 다시 열어 주소, 평점, 평가 인원을 확인했다. 이 세 평점을 사이트에 실을지는 아직 정하지 않았다.
 
-## 네이버 지도·평점·리뷰 조사
+## 지도·평점·리뷰 조사
 
-### 지도 SDK
+### 지도 방식 (2026-12-28 결정)
 
-- 메인 지도는 NAVER 지도 API v3 Web Dynamic Map으로 구성한다. SDK 공식 시작 문서는 `ncpKeyId`로 JavaScript SDK를 로드하고 지도 DOM을 만드는 방식을 안내한다: [지도 API v3 시작하기](https://navermaps.github.io/maps.js.ncp/docs/tutorial-2-Getting-Started.html), [Web Dynamic Map 안내](https://guide.ncloud-docs.com/docs/application-maps-dynamic-sdk-vpc).
-- 네이버 Cloud Maps 애플리케이션을 등록하고 Dynamic Map을 선택해야 한다. 웹 서비스 URL에는 URL 경로가 아니라 호스트를 등록하고, 프로젝트 페이지의 실제 호스트(`parkjoohyeong.github.io`)를 허용 목록에 넣는다: [애플리케이션 등록과 URL 설정](https://guide.ncloud-docs.com/docs/application-maps-app-vpc/).
-- 현재 SDK 로드 예시는 브라우저 요청에 `ncpKeyId`를 사용한다. 브라우저에서 사용하는 ID는 비밀로 유지할 수 없으므로 허용 호스트를 제한하고 일/월 한도 및 사용량 알림을 설정한다. Client Secret은 HTML/JavaScript나 공개 Git 저장소에 넣지 않는다.
-- Maps 사용량은 계정 조건에 따라 과금될 수 있고 한도 설정을 제공한다. API 신청 전 무료 제공 대상과 현재 요금, 한도를 네이버 Cloud 콘솔에서 확인한다. [Maps 애플리케이션 사용량·한도 문서](https://guide.ncloud-docs.com/docs/application-maps-app-vpc/).
+- 네이버 지도 SDK는 Client ID 발급과 사용량 관리가 필요해 쓰지 않기로 했다.
+- 네이버 지도 캡처는 공개 사이트에 실어도 된다는 공식 안내를 찾지 못해 쓰지 않는다.
+- 대신 OpenStreetMap 데이터(2026-12-28 기준)를 Overpass API로 받아 지도를 직접 그렸다. OpenStreetMap 데이터는 ODbL 라이선스이므로 출처를 표시한다: [OpenStreetMap 저작권](https://www.openstreetmap.org/copyright).
+- OpenStreetMap에 없는 건물이나 골목은 지도에도 나오지 않는다.
 
 ### 장소 평점과 리뷰
 
 - 공식 Maps API 목록에는 Dynamic Map 외에 Static Map, Directions, Geocoding, Reverse Geocoding이 안내되어 있으며, 장소 리뷰·평점 조회 API는 목록에서 확인되지 않는다: [NAVER Maps API 목록](https://api.ncloud-docs.com/docs/en/ainaverapi-maps-overview).
-- 따라서 네이버 지도 SDK만으로 각 매장 리뷰/별점을 자동으로 가져오는 구조는 계획하지 않는다. 비공식 내부 API와 페이지 스크래핑도 사용하지 않는다.
-- 핀을 눌렀을 때 우리 데이터에 검수된 값이 있으면 평점과 운영자 작성 리뷰 요약을 보여준다. 값마다 출처 링크와 확인일을 저장한다. 네이버 플레이스의 상세 페이지는 별도 링크로 연다.
+- 따라서 매장 리뷰와 별점을 자동으로 가져오는 구조는 계획하지 않는다. 비공식 내부 API와 페이지 스크래핑도 사용하지 않는다.
+- 핀을 눌렀을 때 데이터에 검수된 값이 있으면 평점과 운영자 작성 리뷰 요약을 보여준다. 값마다 출처 링크와 확인일을 저장한다. 네이버 플레이스의 상세 페이지는 별도 링크로 연다.
 - 외부 리뷰 원문을 보여줄 때는 사용 권한을 먼저 확인하고, 허용된 짧은 인용만 출처·링크와 함께 노출한다. 초기 데이터에 원문 인용을 확보하지 못하면 요약 데이터와 네이버 플레이스 링크를 사용한다.
 - 후보 6곳의 네이버 플레이스 평점과 리뷰 원문은 아직 검증하지 않았다. 다른 서비스에서 확인한 값은 위의 보완 조사에 정리했다. 검증하지 않은 값을 데이터에 기입하지 않는다.
 - 평점이나 리뷰 요약이 없는 가게는 상세에 "확인된 정보 없음"으로 표시하고 목록에는 남긴다. 주소나 영업 여부가 의심되는 가게만 확인 전까지 출시 목록에서 보류한다.

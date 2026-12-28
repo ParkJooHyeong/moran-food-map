@@ -1,0 +1,471 @@
+:root {
+  --ink: #2a1620;
+  --ink-soft: #664e59;
+  --surface: #ffffff;
+  --control-line: #8f7481;
+  --peony: #8f1244;
+  --peony-dark: #6d0b32;
+  --cafe: #76440f;
+  --dinner: #8f1244;
+  --bar: #2e3d8c;
+  --focus: #2e3d8c;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  background: #cfe2f0;
+  color: var(--ink);
+  font-family: "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+  line-height: 1.6;
+  word-break: keep-all;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+
+a {
+  color: var(--peony);
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+#view {
+  position: fixed;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+#view:focus-visible {
+  outline-offset: -3px;
+}
+
+/* 시작 화면 */
+.start {
+  position: fixed;
+  z-index: 2;
+  inset: 0;
+  display: grid;
+  padding: 1rem 1rem 3rem;
+  overflow-y: auto;
+  background: rgb(42 22 32 / 45%);
+}
+
+.start-panel {
+  display: grid;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 30rem;
+  margin: auto;
+  padding: 1.5rem;
+  border-radius: 0.875rem;
+  background: var(--surface);
+}
+
+.start h1 {
+  color: var(--peony);
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+.start h2 {
+  font-size: 1.0625rem;
+}
+
+#start-message:empty {
+  display: none;
+}
+
+.exit-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+button {
+  min-height: 2.75rem;
+  padding: 0.375rem 0.875rem;
+  border: 1px solid var(--control-line);
+  border-radius: 0.625rem;
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.exit-list button {
+  border-color: var(--peony);
+  background: var(--peony);
+  color: #ffffff;
+}
+
+.exit-list button:hover {
+  background: var(--peony-dark);
+}
+
+.note {
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+/* 걷는 동안의 안내. 빈 곳은 드래그가 캔버스로 가게 한다. */
+.hud {
+  position: fixed;
+  z-index: 1;
+  inset: 0.75rem 0.75rem 2.25rem;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.hud button {
+  pointer-events: auto;
+}
+
+.open-travel span {
+  margin-left: 0.375rem;
+  color: var(--peony);
+}
+
+.keys,
+.nearby {
+  position: absolute;
+  bottom: 0;
+  border-radius: 0.625rem;
+  background: rgb(255 255 255 / 92%);
+}
+
+.keys {
+  left: 0;
+  max-width: 22rem;
+  padding: 0.5rem 0.875rem;
+  font-size: 0.875rem;
+}
+
+.nearby {
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.5rem 0.5rem 0.875rem;
+  font-weight: 700;
+  transform: translateX(-50%);
+}
+
+/* 안내 문구가 바뀔 때 읽히도록 상태 영역은 남겨 두고 눈에만 보이지 않게 한다. */
+.nearby.is-empty {
+  opacity: 0;
+}
+
+.nearby.is-empty button {
+  visibility: hidden;
+}
+
+.nearby button {
+  flex: none;
+  border-color: var(--peony);
+  background: var(--peony);
+  color: #ffffff;
+}
+
+/* 미니맵 */
+.minimap {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 10rem;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 2px solid var(--surface);
+  border-radius: 0.625rem;
+  background: #f4f1ec;
+}
+
+.minimap > * {
+  position: absolute;
+}
+
+.minimap img {
+  top: 50%;
+  left: 50%;
+  max-width: none;
+  transform-origin: 0 0;
+}
+
+.minimap-me {
+  top: 50%;
+  left: 50%;
+  width: 1rem;
+  height: 1.25rem;
+  background: var(--ink);
+  clip-path: polygon(50% 0, 100% 100%, 50% 78%, 0 100%);
+}
+
+.minimap-shop {
+  width: 0.875rem;
+  height: 0.875rem;
+  border: 2px solid var(--surface);
+  background: var(--dinner);
+  transform: translate(-50%, -50%);
+}
+
+.minimap-shop[data-kind="cafe"] {
+  border-radius: 50%;
+  background: var(--cafe);
+}
+
+.minimap-shop[data-kind="bar"] {
+  background: var(--bar);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.minimap-shop.is-outside {
+  opacity: 0.75;
+  scale: 0.8;
+}
+
+.minimap-shop.is-stamped {
+  outline: 2px solid var(--ink);
+}
+
+.minimap-north {
+  top: 0;
+  left: 50%;
+  padding-inline: 0.25rem;
+  background: rgb(255 255 255 / 85%);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 1.4;
+  transform: translateX(-50%);
+}
+
+/* 조이스틱은 터치로 쓰는 기기에서만 보인다. */
+.joystick {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  display: none;
+  place-items: center;
+  width: 7.5rem;
+  height: 7.5rem;
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+  background: rgb(42 22 32 / 35%);
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.joystick-knob {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 92%);
+}
+
+.joystick.is-running .joystick-knob {
+  background: #ffd9e6;
+}
+
+.is-touch .joystick {
+  display: grid;
+}
+
+.is-touch .keys {
+  display: none;
+}
+
+/* 둘러보기와 가게 목록 */
+dialog {
+  width: min(30rem, 100vw - 1.5rem);
+  max-height: calc(100% - 1.5rem);
+  padding: 0;
+  overflow-y: auto;
+  border: 0;
+  border-radius: 0.875rem;
+  color: inherit;
+}
+
+dialog::backdrop {
+  background: rgb(42 22 32 / 45%);
+}
+
+.panel {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+}
+
+.panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.panel h2 {
+  font-size: 1.375rem;
+  line-height: 1.3;
+}
+
+.panel h2:focus {
+  outline: none;
+}
+
+.panel h3 {
+  font-size: 1rem;
+}
+
+.close {
+  flex: none;
+}
+
+.category {
+  color: var(--dinner);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+[data-kind="cafe"] .category {
+  color: var(--cafe);
+}
+
+[data-kind="bar"] .category {
+  color: var(--bar);
+}
+
+.stamp {
+  padding: 0.5rem 0.875rem;
+  border: 2px dashed var(--peony);
+  border-radius: 0.625rem;
+  color: var(--peony);
+  font-weight: 700;
+}
+
+.shop-info {
+  display: grid;
+  gap: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.rating {
+  font-size: 1.25rem;
+}
+
+.source {
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+.approximate {
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.map-link {
+  display: block;
+  padding: 0.5rem 0.875rem;
+  border-radius: 0.625rem;
+  background: var(--peony);
+  color: #ffffff;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+
+.map-link:hover {
+  background: var(--peony-dark);
+}
+
+.travel-shops {
+  padding: 0;
+  list-style: none;
+}
+
+.travel-shops li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 3.75rem;
+  padding-block: 0.5rem;
+  border-bottom: 1px solid #dfcfd7;
+}
+
+.travel-shops button {
+  flex: none;
+}
+
+.credit {
+  position: fixed;
+  z-index: 3;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: 0.375rem;
+  background: rgb(255 255 255 / 92%);
+  font-size: 0.75rem;
+}
+
+/* 넓지 않은 화면에서는 가게 안내를 오른쪽 아래에 두어 조작 안내나 조이스틱과 겹치지 않게 한다. */
+@media (max-width: 60rem) {
+  .minimap {
+    width: 7.5rem;
+  }
+
+  .nearby {
+    right: 0;
+    left: auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.375rem;
+    max-width: calc(100% - 8.25rem);
+    padding: 0.5rem;
+    font-size: 0.875rem;
+    text-align: center;
+    transform: none;
+  }
+
+  .keys {
+    max-width: 7.75rem;
+    font-size: 0.75rem;
+  }
+}

@@ -12,7 +12,7 @@
 
 - 저장소: [ParkJooHyeong/moran-food-map](https://github.com/ParkJooHyeong/moran-food-map)
 - `main`에는 배포된 사이트(PR #1)와 보안 안내(PR #2)가 있다.
-- 네이버 지도 버전은 최신 `main`에서 만든 `feat/naver-map`에서 작업한다.
+- 지도 버전은 최신 `main`에서 만든 `feat/naver-map`에서 작업한다.
 - 검수 결과를 반영한 뒤 사이트와 문서를 커밋해 PR을 만든다.
 - Pages 배포 workflow는 `main`에 push될 때 실행된다. 저장소 Settings → Pages에서 Source를 **GitHub Actions**로 지정해야 한다.
 
